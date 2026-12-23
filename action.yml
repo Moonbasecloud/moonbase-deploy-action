@@ -1,13 +1,13 @@
-name: "Deploy to moonbase"
-description: "Package this repository and deploy it to a moonbase project with an API key."
-author: "moonbase"
+name: "Deploy to moonvers"
+description: "Package this repository and deploy it to a moonvers project with an API key."
+author: "moonvers"
 branding:
   icon: "upload-cloud"
   color: "purple"
 
 inputs:
   api-key:
-    description: "A moonbase API key (starts with mb_live_). Pass it from a repository secret, for example secrets.MOONBASE_API_KEY."
+    description: "A moonvers API key (starts with mb_live_). Pass it from a repository secret, for example secrets.MOONBASE_API_KEY."
     required: true
   mission-id:
     description: "The id of an existing project to ship a new version to. Give this or name, not both."
@@ -44,7 +44,7 @@ outputs:
 runs:
   using: "composite"
   steps:
-    - name: Deploy to moonbase
+    - name: Deploy to moonvers
       id: deploy
       shell: bash
       # Inputs reach the script through the environment only. They are never

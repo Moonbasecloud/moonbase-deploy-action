@@ -2,9 +2,9 @@
 #
 # Before the first run, add two repository secrets
 # (Settings -> Secrets and variables -> Actions -> New repository secret):
-#   MOONBASE_API_KEY     an API key from API Keys in moonbase (starts with mb_live_)
-#   MOONBASE_MISSION_ID  the id in the project's link: https://app.moonbase.cloud/missions/<id>
-name: Deploy to moonbase
+#   MOONBASE_API_KEY     an API key from API Keys in moonvers (starts with mb_live_)
+#   MOONBASE_MISSION_ID  the id in the project's link: https://app.moonvers.com/missions/<id>
+name: Deploy to moonvers
 
 on:
   push:
@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 
-# moonbase runs one build at a time per project, so let a running deploy
+# moonvers runs one build at a time per project, so let a running deploy
 # finish before the next one starts.
 concurrency:
   group: moonbase-deploy
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy to moonbase
+      - name: Deploy to moonvers
         id: moonbase
         uses: Moonbasecloud/moonbase-deploy-action@v1
         with:

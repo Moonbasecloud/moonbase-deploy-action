@@ -86,7 +86,7 @@ run transfer-failed 2 done.sse 200 text/event-stream FAKE_CURL_EXIT=18
 # --- bad input: refused before any upload
 run no-key 1 done.sse 200 text/event-stream INPUT_API_KEY=;                       no_upload no-key
 run bad-key 1 done.sse 200 text/event-stream INPUT_API_KEY=not-a-moonbase-key;    no_upload bad-key
-has   "$work/bad-key.out" "::error::api-key does not look like a moonbase API key" "bad-key: says what is wrong"
+has   "$work/bad-key.out" "::error::api-key does not look like a moonvers API key" "bad-key: says what is wrong"
 run key-with-space 1 done.sse 200 text/event-stream "INPUT_API_KEY=mb_live_abc def"; no_upload key-with-space
 run key-with-newline 1 done.sse 200 text/event-stream "INPUT_API_KEY=mb_live_abc"$'\n'"X-Injected: 1"; no_upload key-with-newline
 hasnt "$work/key-with-newline.out" "X-Injected" "key-with-newline: value not printed"

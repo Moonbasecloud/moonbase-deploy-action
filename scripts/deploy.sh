@@ -45,7 +45,7 @@ case "$api_key" in
 esac
 printf '::add-mask::%s\n' "$api_key"
 if [[ ! "$api_key" =~ ^mb_live_[A-Za-z0-9_.-]+$ ]]; then
-  fail "api-key does not look like a moonbase API key. A key starts with mb_live_ and has no spaces."
+  fail "api-key does not look like a moonvers API key. A key starts with mb_live_ and has no spaces."
 fi
 
 # --- 2. The target: an existing project, or the address of a new one.
@@ -53,7 +53,7 @@ if [ -n "$mission_id" ] && [ -n "$name" ]; then
   fail "Give mission-id (ship a new version) or name (create a new project), not both."
 fi
 if [ -z "$mission_id" ] && [ -z "$name" ]; then
-  fail "mission-id is empty. Find the project id in the project's link (https://app.moonbase.cloud/missions/<id>) and pass it, or pass name to create a new project."
+  fail "mission-id is empty. Find the project id in the project's link (https://app.moonvers.com/missions/<id>) and pass it, or pass name to create a new project."
 fi
 if [ -n "$mission_id" ] && [[ ! "$mission_id" =~ ^[A-Za-z0-9_-]{1,128}$ ]]; then
   fail "mission-id may hold only letters, digits, '-' and '_'."
@@ -114,7 +114,7 @@ else
   if [ -n "$display_name" ]; then form+=(--form-string "displayName=${display_name}"); fi
 fi
 
-echo "Uploading to moonbase and following the deploy"
+echo "Uploading to moonvers and following the deploy"
 curl_rc=0
 meta="$(printf 'Authorization: Bearer %s\n' "$api_key" | curl -sSN -X POST "$DEPLOY_URL" \
   --header @- \
